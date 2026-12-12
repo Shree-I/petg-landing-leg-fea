@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Air box around the landing leg (units: mm, converted to m).
+// x, z: -50.3..50.3 (offset 0.3 mm so refined cell faces never coincide with the leg surface)
+// y: -250..+5. The top face (y=+5) is the plane of the pad top: air enters there
+// and the PETG pad top sits on it (55 C).
+convertToMeters 0.001;
+
+vertices
+(
+    (-50.3 -250 -50.3)
+    ( 50.3 -250 -50.3)
+    ( 50.3    5 -50.3)
+    (-50.3    5 -50.3)
+    (-50.3 -250  50.3)
+    ( 50.3 -250  50.3)
+    ( 50.3    5  50.3)
+    (-50.3    5  50.3)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (25 63 25) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    top
+    {
+        type patch;
+        faces ((3 7 6 2));
+    }
+    bottom
+    {
+        type patch;
+        faces ((0 1 5 4));
+    }
+    sides
+    {
+        type symmetry;
+        faces
+        (
+            (0 4 7 3)
+            (1 2 6 5)
+            (0 3 2 1)
+            (4 5 6 7)
+        );
+    }
+);
+
+// ************************************************************************* //

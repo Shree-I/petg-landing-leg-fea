@@ -1,0 +1,11 @@
+case,point,T_C
+TH1-CFD (hover),"root fillet (x -7.2, y -1 mm)",46.71
+TH1-CFD (hover),"pad edge (x -14, y 0.3 mm)",41.47
+TH1-CFD (hover),strut -5 mm,43.55
+TH1-CFD (hover),strut -10 mm,40.61
+TH1-CFD (hover),strut -20 mm,37.35
+TH2-CFD (ground idle),"root fillet (x -7.2, y -1 mm)",51.94
+TH2-CFD (ground idle),"pad edge (x -14, y 0.3 mm)",49.71
+TH2-CFD (ground idle),strut -5 mm,49.78
+TH2-CFD (ground idle),strut -10 mm,47.31
+TH2-CFD (ground idle),strut -20 mm,43.45

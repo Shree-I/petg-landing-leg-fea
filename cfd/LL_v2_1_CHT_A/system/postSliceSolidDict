@@ -1,0 +1,19 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      postSliceSolidDict;
+}
+// Mid-plane (z = 0) slice of the PETG leg: temperature
+
+#includeFunc cutPlaneSurface(name=midSolid, point=(0 0 0), normal=(0 0 1), fields=(T), region=petg)
+
+// ************************************************************************* //

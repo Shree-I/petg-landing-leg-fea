@@ -1,0 +1,12 @@
+#!/bin/sh
+# Mid-plane slices (z = 0) of air T and U, and leg T, at every written time 0.3-0.8 s
+cd ${0%/*} || exit 1
+
+foamPostProcess -solver fluid -region fluid -time '0.3:0.8' \
+    -dict system/postSliceDict > log.post.sliceFluid 2>&1
+foamPostProcess -solver solid -region petg -time '0.3:0.8' \
+    -dict system/postSliceSolidDict > log.post.sliceSolid 2>&1
+
+grep -i "fatal" -A4 log.post.slice* | head -12
+echo "--- output files ---"
+find postProcessing -path '*mid*' -type f | sort

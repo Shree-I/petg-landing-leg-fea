@@ -1,0 +1,79 @@
+design,quantity,value,unit,note
+all,axial landing force (LC1),31.392,N,1.6 kg x 9.81 x 4 g / 2 legs
+all,sideways friction force (LC2),15.696,N,0.5 x axial
+v1,tube area A,50.2655,mm^2,
+v1,second moment of area I (hollow),427.2566,mm^4,
+v1,"root bending moment, LC2",1883.52,N mm,F_side x L
+v1,nominal bending stress (hollow section),22.042,MPa,M c / I
+v1,axial stress,0.6245,MPa,
+v1,allowable stress,10.0,MPa,"printed upright, safety factor 1.5"
+v1,"foot deflection, LC2 (linear)",11.7557,mm,F L^3 / 3 E I
+v1,"Euler Pcr, fixed-free, E nominal",131.7767,N,
+v1,"Euler Pcr, fixed-free, E low",102.493,N,
+v1,"Euler Pcr, fixed-pinned, E nominal",1075.728,N,
+v1,"Euler Pcr, fixed-pinned, E low",836.6773,N,
+v1,"buckling factor, fixed-free, low E",3.2649,-,target >= 3
+v1,P-delta amplification 1/(1-P/Pcr),1.3127,-,
+v1,"slenderness KL/r, fixed-free",82.3193,-,Euler valid above ~34
+v1,"first bending frequency f1, E nominal",134.8911,Hz,
+v1,"first bending frequency f1, E low",118.9627,Hz,
+v1,"first bending frequency f1, E high",146.3912,Hz,
+v1,"Reynolds number (strut, 3 m/s)",1818.1818,-,
+v1,Nusselt number (Hilpert),20.0915,-,
+v1,film coefficient h (Hilpert),54.0462,W/(m^2 K),
+v1,heat penetration depth 1/m,2.4333,mm,fin parameter
+v2,tube area A,74.6128,mm^2,
+v2,second moment of area I (hollow),900.0172,mm^4,
+v2,"root bending moment, LC2",1883.52,N mm,F_side x L
+v2,nominal bending stress (hollow section),12.5566,MPa,M c / I
+v2,axial stress,0.4207,MPa,
+v2,allowable stress,20.0,MPa,"printed flat, safety factor 1.5"
+v2,"foot deflection, LC2 (linear)",5.5807,mm,F L^3 / 3 E I
+v2,"Euler Pcr, fixed-free, E nominal",277.5879,N,
+v2,"Euler Pcr, fixed-free, E low",215.9017,N,
+v2,"Euler Pcr, fixed-pinned, E nominal",2266.0239,N,
+v2,"Euler Pcr, fixed-pinned, E low",1762.4631,N,
+v2,"buckling factor, fixed-free, low E",6.8776,-,target >= 3
+v2,P-delta amplification 1/(1-P/Pcr),1.1275,-,
+v2,"slenderness KL/r, fixed-free",69.1023,-,Euler valid above ~34
+v2,"first bending frequency f1, E nominal",160.8741,Hz,
+v2,"first bending frequency f1, E low",141.8776,Hz,
+v2,"first bending frequency f1, E high",174.5894,Hz,
+v2,"Reynolds number (strut, 3 m/s)",2181.8182,-,
+v2,Nusselt number (Hilpert),21.8732,-,
+v2,film coefficient h (Hilpert),49.0324,W/(m^2 K),
+v2,heat penetration depth 1/m,2.8413,mm,fin parameter
+v2.1,tube area A,84.234,mm^2,
+v2.1,second moment of area I (hollow),1080.5637,mm^4,
+v2.1,"root bending moment, LC2",1883.52,N mm,F_side x L
+v2.1,nominal bending stress (hollow section),10.8943,MPa,M c / I
+v2.1,axial stress,0.3727,MPa,
+v2.1,allowable stress,20.0,MPa,"printed flat, safety factor 1.5"
+v2.1,"foot deflection, LC2 (linear)",4.6482,mm,F L^3 / 3 E I
+v2.1,"Euler Pcr, fixed-free, E nominal",333.273,N,
+v2.1,"Euler Pcr, fixed-free, E low",259.2123,N,
+v2.1,"Euler Pcr, fixed-pinned, E nominal",2720.5959,N,
+v2.1,"Euler Pcr, fixed-pinned, E low",2116.0191,N,
+v2.1,"buckling factor, fixed-free, low E",8.2573,-,target >= 3
+v2.1,P-delta amplification 1/(1-P/Pcr),1.104,-,
+v2.1,"slenderness KL/r, fixed-free",67.0085,-,Euler valid above ~34
+v2.1,"first bending frequency f1, E nominal",148.117,Hz,tip mass included
+v2.1,"first bending frequency f1, E low",130.6269,Hz,tip mass included
+v2.1,"first bending frequency f1, E high",160.7447,Hz,tip mass included
+v2.1,"Reynolds number (strut, 3 m/s)",2272.7273,-,
+v2.1,Nusselt number (Hilpert),22.2932,-,
+v2.1,film coefficient h (Hilpert),47.9751,W/(m^2 K),
+v2.1,heat penetration depth 1/m,2.9903,mm,fin parameter
+v1,"Kt from chart (Shigley Fig. A-15-9, D/d = 3)",1.8,-,r/d = 0.10
+v1,"nominal stress, solid root section",19.1854,MPa,chart definition: I = pi d^4 / 64
+v1,Kt from FEA (peak / nominal),1.8405,-,FEA peak 35.31 MPa
+v2.1,"Kt from chart (Shigley Fig. A-15-9, D/d = 3)",1.31,-,r/d = 0.32
+v2.1,"nominal stress, solid root section",9.8229,MPa,chart definition: I = pi d^4 / 64
+v2.1,Kt from FEA (peak / nominal),1.3387,-,FEA peak 13.15 MPa
+all,hover thrust per motor,3.924,N,
+all,"hover speed from T = CT rho n^2 D^4, CT = 0.08",5945.8329,RPM,
+all,"hover speed from T = CT rho n^2 D^4, CT = 0.1",5318.1146,RPM,
+all,"1P band to avoid (with 10% margin), low",82.5,Hz,
+all,"1P band to avoid (with 10% margin), high",119.1667,Hz,
+all,"2P band to avoid (with 10% margin), low",165.0,Hz,
+all,"2P band to avoid (with 10% margin), high",238.3333,Hz,

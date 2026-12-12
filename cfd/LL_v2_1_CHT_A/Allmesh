@@ -1,0 +1,10 @@
+#!/bin/sh
+# Mesh only: run this first and check the logs before solving
+cd ${0%/*} || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+runApplication blockMesh
+runApplication snappyHexMesh
+runApplication splitMeshRegions -cellZones -defaultRegionName fluid
+runApplication -s fluid checkMesh -region fluid
+runApplication -s petg  checkMesh -region petg

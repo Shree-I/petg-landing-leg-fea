@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
+# Auto detect text files and normalise line endings
 * text=auto
+
+# Binary and model files: store exactly as they are
+*.pmx binary
+*.SLDPRT binary
+*.png binary
+*.pdf binary
+*.zip binary
+*.STEP -text
+*.STL -text
+*.stl -text

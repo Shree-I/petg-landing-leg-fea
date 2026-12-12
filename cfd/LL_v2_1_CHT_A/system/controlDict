@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+regionSolvers
+{
+    fluid           fluid;
+    petg            solid;
+}
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.8;
+
+deltaT          1e-5;
+adjustTimeStep  yes;
+maxCo           1.0;
+
+writeControl    adjustableRunTime;
+writeInterval   0.1;
+purgeWrite      0;
+
+writeFormat     binary;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    // PETG temperature at the root fillet, pad underside edge and down the strut
+    legProbes
+    {
+        type            probes;
+        libs            ("libsampling.so");
+        region          petg;
+        writeControl    timeStep;
+        writeInterval   20;
+        fields          (T);
+        probeLocations
+        (
+            (-0.0072 -0.0010 0)   // root fillet (just inside the surface)
+            (-0.0140  0.0003 0)   // pad underside, outer edge
+            (-0.0060 -0.0050 0)   // 5 mm below the pad
+            (-0.0060 -0.0100 0)   // 10 mm below
+            (-0.0060 -0.0200 0)   // 20 mm below
+        );
+    }
+}
+
+// ************************************************************************* //

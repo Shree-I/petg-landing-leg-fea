@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant/petg";
+    object      physicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// PETG. kappa = 0.20 W/(m K) as in the PrePoMax model.
+// Cv is deliberately reduced 10,000x (real value about 1200 J/(kg K)) so the solid
+// reaches steady state in about 0.2 s of simulated time instead of minutes.
+// The steady-state temperature field does not depend on rho*Cv, so the final
+// answer is unchanged; only the transient on the way there is not physical.
+thermoType
+{
+    type            heSolidThermo;
+    mixture         pureMixture;
+    transport       constIsoSolid;
+    thermo          eConst;
+    equationOfState rhoConst;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       100;
+    }
+    equationOfState
+    {
+        rho             1270;
+    }
+    transport
+    {
+        kappa           0.20;
+    }
+    thermodynamics
+    {
+        hf              0;
+        Cv              0.12;
+    }
+}
+
+// ************************************************************************* //

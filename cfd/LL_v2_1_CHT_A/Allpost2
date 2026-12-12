@@ -1,0 +1,24 @@
+#!/bin/sh
+# Wall heat flux + wall temperature on the leg surface (fluid side).
+cd ${0%/*} || exit 1
+
+# Method A: both functions in one pass via a dict
+foamPostProcess -solver fluid -region fluid -time '0.3:0.8' \
+    -dict system/postWallDict > log.post.wallQT2 2>&1
+
+if [ ! -d postProcessing/fluid/wallQT2 ]; then
+    echo "Method A failed:"; grep -i "fatal" -A3 log.post.wallQT2 | head -6
+    echo "--- trying Method B ---"
+    # B1: write the wallHeatFlux field into each time folder (this worked before)
+    foamPostProcess -solver fluid -region fluid -time '0.3:0.8' \
+        -func 'wallHeatFlux(patches=(fluid_to_petg))' > log.post.whfB 2>&1
+    # B2: read T + wallHeatFlux from disk and write them on the leg surface
+    foamPostProcess -region fluid -time '0.3:0.8' -fields '(T wallHeatFlux)' \
+        -func 'patchSurface(name=wallQT2, patch=fluid_to_petg, fields=(T wallHeatFlux), interpolate=false)' \
+        > log.post.wallQT2B 2>&1
+    grep -i "fatal\|cannot find" -A3 log.post.wallQT2B | head -8
+    ls 0.5/fluid | grep -i wallHeat
+fi
+
+echo "--- output files ---"
+find postProcessing -path '*wallQT2*' -type f

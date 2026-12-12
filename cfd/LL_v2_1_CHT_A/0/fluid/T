@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/fluid";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 308.15;
+
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    top
+    {
+        type            fixedValue;
+        value           uniform 308.15;      // 35 C air
+    }
+    bottom
+    {
+        type            inletOutlet;
+        inletValue      uniform 308.15;
+        value           uniform 308.15;
+    }
+    sides
+    {
+        type            symmetry;
+    }
+    fluid_to_petg
+    {
+        type            coupledTemperature;
+        value           $internalField;
+    }
+    cavity
+    {
+        type            zeroGradient;
+    }
+}
+
+// ************************************************************************* //

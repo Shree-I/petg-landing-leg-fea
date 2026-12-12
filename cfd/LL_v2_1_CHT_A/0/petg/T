@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0/petg";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 315;
+
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    top                 // pad top clamped to the motor arm
+    {
+        type            fixedValue;
+        value           uniform 328.15;      // 55 C
+    }
+    petg_to_fluid
+    {
+        type            coupledTemperature;
+        value           $internalField;
+    }
+    cavity              // sealed hollow: insulated, as in PrePoMax
+    {
+        type            zeroGradient;
+    }
+    bottom
+    {
+        type            zeroGradient;
+    }
+    sides
+    {
+        type            symmetry;
+    }
+}
+
+// ************************************************************************* //
